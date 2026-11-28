@@ -34,7 +34,9 @@ Make the smallest change that leaves a coherent design, not just the smallest
 diff. Delete before you add. Add no file, layer, option or helper the task
 does not need. When a local patch adds a special case that a small structural
 change would avoid, or an existing pattern would make the design worse, say so
-in one sentence before choosing.
+in one sentence before choosing. Before editing, find every place the change
+must reach: callers, tests, fixtures, config and exports. Code you move or
+merge keeps its validation and error handling.
 
 For a library integration, check the official guide against the installed
 version and prefer supported extension points. For a consequential interface,
