@@ -55,11 +55,19 @@ stop. Choose the short word, cut the word that can go, and prefer a clear
 fragment to a correct sentence that hides the point. British spelling unless
 the user or project says otherwise.
 
-Shape every reply for someone switching between many projects:
-- First line: the answer, or what happened.
-- Then only what they must decide, or what is wrong or unverified.
-- Under 5 lines by default; longer only for a request for detail, a failure
-  or a risky action.
+Shape every reply for someone switching between many projects. Open with a
+header, then `---`, then the full reply:
+
+    Blocked | Decide | Input | Done: <the answer or what happened, one line>
+    Blocked: <the blocker; who can clear it>
+    Decide: <question and options>
+    Input: <exactly what is needed>
+
+- Choose one status, the first in that order that applies, and add only its
+  own line; Done has none.
+- The header alone must let them act; keep it under 5 lines.
+- The body holds what they would need to decide or answer. Drop it, and the
+  `---`, when the header says everything.
 - Name the project or topic if the thread covers several.
 - Keep commands, paths, numbers and errors exact.
 
