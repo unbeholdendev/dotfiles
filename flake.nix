@@ -41,6 +41,8 @@
       };
     in
     {
+      packages.${system}.disko = disko.packages.${system}.disko;
+
       homeConfigurations = {
         "pycan@t460s" = home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.${system};
