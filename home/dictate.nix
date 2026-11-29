@@ -31,14 +31,17 @@ let
 
       terms=$(cat "$HOME/.dictate-terms" 2>/dev/null || true)
 
-      text=$(curl -sS --fail-with-body \
-        https://api.groq.com/openai/v1/audio/transcriptions \
-        -H "Authorization: Bearer $(cat "$HOME/.groq-token")" \
-        -F model=whisper-large-v3-turbo \
-        -F response_format=text \
-        -F language=en \
-        --form-string prompt=${pkgs.lib.escapeShellArg prompt}" $terms" \
-        -F file=@"$clip" | tee "$log") || text=
+      text=$(
+        printf 'Authorization: Bearer %s\n' "$(cat "$HOME/.groq-token")" |
+          curl -sS --fail-with-body \
+            https://api.groq.com/openai/v1/audio/transcriptions \
+            -H @- \
+            -F model=whisper-large-v3-turbo \
+            -F response_format=text \
+            -F language=en \
+            --form-string prompt=${pkgs.lib.escapeShellArg prompt}" $terms" \
+            -F file=@"$clip" | tee "$log"
+      ) || text=
 
       rm -f "$clip"
 
