@@ -5,10 +5,11 @@ repo=$1
 
 for agent in claude codex; do
   sources=(
-    cursor/plugins:6b0300214a09fd6029cfb7077043125758cd1fd2
+    cursor/plugins:837719080ab799afe01f1ed142f0feb64a6302bf
     cloudflare/security-audit-skill:c1c8a8c1471069fb0e188eeaff69b8e8db6564a8
-    mattpocock/skills:5beb35b040e3de97e54fa9e386d7e42d15c295c2
-    pbakaus/impeccable:33003f1013a636e612752a1cad7b82b8bb4c67f2
+    coreyhaines31/marketingskills:2bf95edb4ebd37198ab7fd18b99ba95c2145ec64
+    mattpocock/skills:9d775f407fb793553675fbe2c12749c89263825d
+    pbakaus/impeccable:89dd7ea1627fa5a68fc528212293fa9e46ee8972
   )
 
   if [[ $agent == claude ]]; then
@@ -43,7 +44,8 @@ for agent in claude codex; do
   ln -sfn "$cfg/third-party/cloudflare/skills/security-audit" "$cfg/skills/security-audit"
 
   rm -f "$cfg/skills/mattpocock-engineering" "$cfg/skills/mattpocock-productivity"
-  for skill in "$cfg"/third-party/mattpocock/skills/{engineering,productivity}/*/; do
+  for skill in "$cfg"/third-party/mattpocock/skills/{engineering,productivity}/*/ \
+    "$cfg"/third-party/coreyhaines31/skills/*/; do
     skill=${skill%/}
     ln -sfn "$skill" "$cfg/skills/${skill##*/}"
   done
