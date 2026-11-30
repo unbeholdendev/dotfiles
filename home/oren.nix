@@ -1,4 +1,4 @@
-{ config, dotfiles, hermes, lib, pkgs, ... }:
+{ config, dotfiles, lib, pkgs, ... }:
 let
   t3Dir = "${config.home.homeDirectory}/.t3";
   t3Port = "3773";
@@ -38,7 +38,6 @@ in
   ];
 
   home.packages = with pkgs; [
-    hermes.packages.${stdenv.hostPlatform.system}.minimal
     bun
     cargo
     go

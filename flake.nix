@@ -9,10 +9,9 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hermes.url = "github:NousResearch/hermes-agent";
   };
 
-  outputs = { nixpkgs, home-manager, disko, hermes, ... }:
+  outputs = { nixpkgs, home-manager, disko, ... }:
     let
       system = "x86_64-linux";
 
@@ -27,7 +26,7 @@
       # Root's, readable by agent: root must never build from a clone agent can write.
       orenDotfiles = "/srv/dotfiles";
 
-      homeOn = { user, module, dotfiles, target, extraSpecialArgs ? { } }: {
+      homeOn = { user, module, dotfiles, target }: {
         home-manager = {
           useGlobalPkgs = true;
           useUserPackages = false;
@@ -35,7 +34,7 @@
           extraSpecialArgs = {
             inherit dotfiles target;
             nixos = true;
-          } // extraSpecialArgs;
+          };
           users.${user} = import module;
         };
       };
@@ -83,7 +82,6 @@
               module = ./home/oren.nix;
               dotfiles = orenDotfiles;
               target = "oren";
-              extraSpecialArgs = { inherit hermes; };
             })
           ];
         };
