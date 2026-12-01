@@ -5,11 +5,11 @@ repo=$1
 
 for agent in claude codex; do
   sources=(
-    cursor/plugins:837719080ab799afe01f1ed142f0feb64a6302bf
+    cursor/plugins:43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
     cloudflare/security-audit-skill:c1c8a8c1471069fb0e188eeaff69b8e8db6564a8
     coreyhaines31/marketingskills:2bf95edb4ebd37198ab7fd18b99ba95c2145ec64
-    mattpocock/skills:9d775f407fb793553675fbe2c12749c89263825d
-    pbakaus/impeccable:89dd7ea1627fa5a68fc528212293fa9e46ee8972
+    mattpocock/skills:fe3b143d813e0d9f0b22531e4e4c5f239745d643
+    pbakaus/impeccable:4192acd317acc338a5e2a931eec6ba483af81698
   )
 
   if [[ $agent == claude ]]; then
