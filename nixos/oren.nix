@@ -126,14 +126,14 @@
       vulkan-loader
       wayland
       woff2
-      xorg.libX11
-      xorg.libXcomposite
-      xorg.libXdamage
-      xorg.libXext
-      xorg.libXfixes
-      xorg.libXrandr
-      xorg.libxcb
-      xorg.libxshmfence
+      libx11
+      libxcomposite
+      libxdamage
+      libxext
+      libxfixes
+      libxrandr
+      libxcb
+      libxshmfence
     ];
   };
   # WebKit finds Mesa's EGL vendor and GBM backends in /run/opengl-driver.
