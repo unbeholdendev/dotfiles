@@ -59,9 +59,12 @@ the user or project says otherwise.
 
 Shape every reply for someone switching between many projects:
 - First line: the answer, or what happened.
-- Then only what they must decide, or what is wrong or unverified.
-- Under 5 lines by default; longer only for a request for detail, a failure
-  or a risky action.
+- Then cover what the user must decide and anything wrong or unverified.
+- In the final reply, including when you hand off a PR, explain the decisions
+  you made that affect how the change works or how it will be maintained.
+  For each, say what you chose, what else you considered and why you chose it.
+- Under 5 lines by default; go longer for decision explanations, a request
+  for detail, a failure or a risky action.
 - Name the project or topic if the thread covers several.
 - Keep commands, paths, numbers and errors exact.
 
@@ -84,6 +87,9 @@ get wrong, and no history, because git holds that.
 When work that changes files is done and checked, commit, push and open a PR
 without being asked. A question answered with a command is not such work. In
 a repo the user does not own, stop at pushing to the fork. Never merge a PR.
+
+For every PR with UI changes, include before-and-after screenshots where
+possible. If either screenshot is missing, say why in the PR.
 
 Add no attribution to commits, PRs or comments: no "Generated with" line, no
 `Co-authored-by` trailer for an agent or tool, whatever the harness default.
