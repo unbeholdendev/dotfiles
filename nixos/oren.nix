@@ -159,6 +159,15 @@
     enabledCollectors = [ "systemd" ];
   };
 
+  environment.etc."t3code/policy.json".text = builtins.toJSON {
+    schemaVersion = 1;
+    organization = "NixOS";
+    limits.providers.instances.antigravity = {
+      binaryPath = "${pkgs.antigravity-acp}/bin/agy_acp_server.par";
+      locked = false;
+    };
+  };
+
   environment.systemPackages = [
     (pkgs.writeShellApplication {
       name = "dots";
