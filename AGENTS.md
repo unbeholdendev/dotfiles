@@ -5,9 +5,9 @@ edited here but runs on the laptops; `oren`, the headless host, is a NixOS
 Proxmox VM configured here. Agents run on `oren`; there is no Wayland session.
 
 Program directories mirror paths under `$HOME`; modules in `home/` install
-them. `agents/` holds the prompt shared by Claude and Codex, the
-`forgejo-review.md` it points to, and `setup.sh`, which links the prompt as
-`CLAUDE.md` or `AGENTS.md`; `oren`'s home-manager activation runs it.
+them. `agents/` holds the shared prompt, the `forgejo-review.md` it points to,
+and `setup.sh`, which installs the prompt and skills for Claude, Codex and
+Antigravity (`gemini`); `oren`'s home-manager activation runs it.
 
 ## Nix and installation
 
@@ -63,14 +63,18 @@ them. `agents/` holds the prompt shared by Claude and Codex, the
   would find nothing to load. direnv's whitelist
   covers only `~/.t3/worktrees/`; widen it no further. Never set `BASH_ENV` to
   run direnv: direnv starts bash, which reads it again, and the loop stalls T3.
-- Respect explicit `CLAUDE_CONFIG_DIR` and `CODEX_HOME` overrides.
+- Respect explicit `CLAUDE_CONFIG_DIR`, `CODEX_HOME` and `GEMINI_HOME` overrides.
 - Codex's writable config seeds once with no approvals or inner sandbox, and
   Claude bypasses permissions. Keep these defaults to `oren`, a disposable VM where agents run unsandboxed as an
   unprivileged user. Never apply them to the laptops. Codex's skills go in
   `CODEX_HOME/skills`, linked to checkouts under `CODEX_HOME/third-party`.
 - Keep pinned third-party skill checkouts under `third-party/`, outside
-  `skills/`. Link only the intended skill groups so agents do not discover other
-  providers' or unfinished skills.
+  `skills/`. Expose only the intended skill groups so agents do not discover other
+  providers' or unfinished skills. For Antigravity (`GEMINI_HOME/config/skills`),
+  copy skills instead of symlinking into `third-party/` and inline
+  `agents/AGENTS.md` in `agent-instructions/SKILL.md`: `antigravity-acp` validates
+  `view_file` via `realpath` against `skills/` only and does not auto-load
+  `AGENTS.md`/`GEMINI.md`.
 
 ## Desktop
 
@@ -131,8 +135,8 @@ Choose checks for the files changed. Documentation-only edits need review and
   here.
 - For agent setup changes, test each affected agent explicitly. Check fresh
   settings seeding and preservation of existing settings. Run
-  `agents/setup.sh` against the worktree with `CLAUDE_CONFIG_DIR` and
-  `CODEX_HOME` pointed at a scratch directory, never the live ones.
+  `agents/setup.sh` against the worktree with `CLAUDE_CONFIG_DIR`,
+  `CODEX_HOME` and `GEMINI_HOME` pointed at a scratch directory, never the live ones.
 - For shell changes, `zsh -ic exit` must be silent under a PTY. Without a
   terminal, `fzf --zsh` reports `can't change option: zle`; that is a missing
   TTY, not a config fault.
