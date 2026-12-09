@@ -21,8 +21,20 @@
       system = "x86_64-linux";
 
       overlays = [
-        (final: _: {
+        (final: prev: {
           t3code = final.callPackage "${t3code-pkg}/pkgs/by-name/t3/t3code/package.nix" { };
+          # T3 Code 0.1.15 needs agy >=1.5.22; drop once nixpkgs reaches it.
+          antigravity-cli = prev.antigravity-cli.overrideAttrs (old: {
+            passthru = old.passthru // {
+              sources = {
+                version = "1.5.27";
+                platforms.x86_64-linux.glibc = {
+                  url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.27-6126849739325440/linux-x64/cli_linux_x64.tar.gz";
+                  hash = "sha512-EOS2gcOI4CDVbyXgfBg41d7iojpXss02vDVMAqWNIStsvDsLfnE8is1pesHnQxervWCu67Y1GuIcOhWMfs74vg==";
+                };
+              };
+            };
+          });
         })
       ];
 
