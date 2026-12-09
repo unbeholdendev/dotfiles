@@ -19,6 +19,7 @@
   home.packages = with pkgs; [
     age
     ansible
+    dbeaver-bin
     ddcutil
     firefox
     fluxcd
