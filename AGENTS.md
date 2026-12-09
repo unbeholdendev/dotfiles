@@ -70,11 +70,9 @@ Antigravity (`gemini`); `oren`'s home-manager activation runs it.
   `CODEX_HOME/skills`, linked to checkouts under `CODEX_HOME/third-party`.
 - Keep pinned third-party skill checkouts under `third-party/`, outside
   `skills/`. Expose only the intended skill groups so agents do not discover other
-  providers' or unfinished skills. For Antigravity (`GEMINI_HOME/config/skills`),
-  copy skills instead of symlinking into `third-party/` and inline
-  `agents/AGENTS.md` in `agent-instructions/SKILL.md`: `antigravity-acp` validates
-  `view_file` via `realpath` against `skills/` only and does not auto-load
-  `AGENTS.md`/`GEMINI.md`.
+  providers' or unfinished skills. Antigravity's shared prompt goes in
+  `GEMINI_HOME/AGENTS.md`, not `config/`: T3 links only that path into its
+  Antigravity profile.
 
 ## Desktop
 

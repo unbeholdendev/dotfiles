@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    antigravity-acp
+    antigravity-cli
     claude-code
     codex
     gh

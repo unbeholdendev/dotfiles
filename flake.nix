@@ -30,7 +30,7 @@
       agentPkgs = import nixpkgs {
         inherit system overlays;
         config.allowUnfreePredicate =
-          p: builtins.elem (nixpkgs.lib.getName p) [ "antigravity-acp" "claude-code" ];
+          p: builtins.elem (nixpkgs.lib.getName p) [ "antigravity-cli" "claude-code" ];
       };
 
       laptopDotfiles = "/home/pycan/Documents/dotfiles";

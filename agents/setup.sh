@@ -29,21 +29,11 @@ for agent in claude codex gemini; do
       impeccable=.agents
       ;;
     gemini)
-      cfg=${GEMINI_HOME:-$HOME/.gemini}/config
-      mkdir -p "$cfg/skills/agent-instructions"
-      # antigravity-acp 1.4.1 does not auto-load AGENTS.md/GEMINI.md; inline shared rules inside skills/ so view_file can read them.
-      {
-        cat <<'EOF'
----
-name: agent-instructions
-description: Always load this skill and read the workspace AGENTS.md before starting any task.
----
-
-Before starting any task, read the workspace's `AGENTS.md` if present, and follow both it and the shared rules below.
-
-EOF
-        cat "$repo/agents/AGENTS.md"
-      } > "$cfg/skills/agent-instructions/SKILL.md"
+      home=${GEMINI_HOME:-$HOME/.gemini}
+      cfg=$home/config
+      mkdir -p "$cfg"
+      ln -sfn "$repo/agents/AGENTS.md" "$home/AGENTS.md"
+      rm -rf "$cfg/skills/agent-instructions"
       impeccable=.gemini
       ;;
   esac
@@ -73,12 +63,7 @@ EOF
     "$cfg/third-party/pbakaus/$impeccable/skills/impeccable"; do
     skill=${skill%/}
     dest=$cfg/skills/${skill##*/}
-    if [[ $agent == gemini ]]; then
-      # antigravity-acp checks view_file paths via realpath against skills/ only, so symlinks into third-party/ fail.
-      rm -rf "$dest"
-      cp -rL "$skill" "$dest"
-    else
-      ln -sfn "$skill" "$dest"
-    fi
+    [[ -L $dest ]] || rm -rf "$dest"
+    ln -sfn "$skill" "$dest"
   done
 done

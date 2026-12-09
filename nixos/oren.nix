@@ -163,7 +163,7 @@
     schemaVersion = 1;
     organization = "NixOS";
     limits.providers.instances.antigravity = {
-      binaryPath = "${pkgs.antigravity-acp}/bin/agy_acp_server.par";
+      binaryPath = "${pkgs.antigravity-cli}/bin/agy";
       locked = false;
     };
   };
