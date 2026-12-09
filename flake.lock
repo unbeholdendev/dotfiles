@@ -60,7 +60,25 @@
       "inputs": {
         "disko": "disko",
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "t3code-pkg": "t3code-pkg"
+      }
+    },
+    "t3code-pkg": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796772779,
+        "narHash": "sha256-SjjiYcTAnF2fMjYTfDaIJm9ro+3/YAFjhFnlHFfv16A=",
+        "owner": "iamanaws",
+        "repo": "nixpkgs",
+        "rev": "d5dbc9d8807103bc1d83c841aeb565c49675d7d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "iamanaws",
+        "repo": "nixpkgs",
+        "rev": "d5dbc9d8807103bc1d83c841aeb565c49675d7d6",
+        "type": "github"
       }
     }
   },

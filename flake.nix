@@ -9,15 +9,26 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # t3code 0.1.15 from NixOS/nixpkgs#589125; drop once it reaches nixos-unstable.
+    t3code-pkg = {
+      url = "github:iamanaws/nixpkgs/d5dbc9d8807103bc1d83c841aeb565c49675d7d6";
+      flake = false;
+    };
   };
 
-  outputs = { nixpkgs, home-manager, disko, ... }:
+  outputs = { nixpkgs, home-manager, disko, t3code-pkg, ... }:
     let
       system = "x86_64-linux";
 
+      overlays = [
+        (final: _: {
+          t3code = final.callPackage "${t3code-pkg}/pkgs/by-name/t3/t3code/package.nix" { };
+        })
+      ];
+
       # Named rather than allowUnfree, so a second one cannot arrive unseen.
       agentPkgs = import nixpkgs {
-        inherit system;
+        inherit system overlays;
         config.allowUnfreePredicate =
           p: builtins.elem (nixpkgs.lib.getName p) [ "antigravity-acp" "claude-code" ];
       };
@@ -44,7 +55,7 @@
 
       homeConfigurations = {
         "pycan@t460s" = home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages.${system};
+          pkgs = import nixpkgs { inherit system overlays; };
           extraSpecialArgs = {
             dotfiles = laptopDotfiles;
             target = "pycan@t460s";
@@ -60,6 +71,7 @@
           modules = [
             disko.nixosModules.disko
             home-manager.nixosModules.home-manager
+            { nixpkgs.overlays = overlays; }
             ./nixos/${name}.nix
             (homeOn {
               user = "pycan";
