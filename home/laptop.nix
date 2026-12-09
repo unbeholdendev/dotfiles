@@ -28,6 +28,7 @@
     kubectl
     libnotify
     libreoffice
+    loupe
     opentofu
     playerctl
     signal-desktop
