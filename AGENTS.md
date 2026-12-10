@@ -92,12 +92,13 @@ Antigravity (`gemini`); `oren`'s home-manager activation runs it.
 ## Secrets
 
 On `oren` the Forgejo and GitHub tokens sit in `agent`'s home, mode 600,
-placed by hand; its activation logs `tea` and `gh` in once each.
+placed by hand; its activation logs `gt` and `gh` in once each.
 Never print or commit tokens, put them in remote URLs, or pass them in argv.
 Read them at call time from their files.
 
-Agents and T3 Code both reach Forgejo through `tea`, so the token needs
-`read:user`, or T3 Code cannot read PRs and `tea login add` refuses it.
+Agents and T3 Code both reach Forgejo through `gt` (`gitea-cli`): T3 Code
+reads Forgejo PRs only through `gt` or `fj`, not `tea`. The token needs
+`read:user`, or `gt auth login` refuses it.
 
 `oren`'s activation asks GitHub for the token's account and gives git that
 identity for GitHub remotes.

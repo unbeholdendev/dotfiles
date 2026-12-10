@@ -13,10 +13,10 @@ let
 
   forgeLogin = pkgs.writeShellApplication {
     name = "forge-login";
-    runtimeInputs = with pkgs; [ gh git tea ];
+    runtimeInputs = with pkgs; [ gh git gitea-cli ];
     text = ''
-      if [[ -f ~/.forgejo-token ]] && ! tea logins list -o simple | grep -q '^forgejo '; then
-        GITEA_SERVER_TOKEN=$(<~/.forgejo-token) tea login add --name forgejo --url ${forgejo} >/dev/null
+      if [[ -f ~/.forgejo-token ]] && ! gt auth status --host ${forgejo} >/dev/null 2>&1; then
+        gt auth login --host ${forgejo} --with-token --credential-store file --no-input < ~/.forgejo-token
       fi
       if [[ -f ~/.github-token ]]; then
         [[ -f ${config.xdg.configHome}/gh/hosts.yml ]] || gh auth login --with-token < ~/.github-token

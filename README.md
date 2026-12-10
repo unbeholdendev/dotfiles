@@ -63,6 +63,6 @@ This is a mirror of my private repo.
    ```
 
    Return to root with `exit`. Run `dots`, then
-   `systemctl restart home-manager-agent` so the activation logs `tea` and `gh`
+   `systemctl restart home-manager-agent` so the activation logs `gt` and `gh`
    in and reruns the agent setup.
 4. Pair a T3 Code client with `su - agent -c t3pair`.
