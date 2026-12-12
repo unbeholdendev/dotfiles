@@ -35,6 +35,22 @@
               };
             };
           });
+          # GPT-6.3 Astra needs codex >=0.177.3; drop once nixpkgs reaches it.
+          codex = final.stdenvNoCC.mkDerivation {
+            pname = "codex";
+            version = "0.177.4";
+            src = final.fetchurl {
+              url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-x86_64-unknown-linux-musl.tar.gz";
+              hash = "sha256-zn+TXVfEL4XleQYtozcF6ZvR+I3RdNKr2GbbB35j0iw=";
+            };
+            sourceRoot = ".";
+            dontBuild = true;
+            dontFixup = true;
+            installPhase = ''
+              install -Dm755 codex-x86_64-unknown-linux-musl $out/bin/codex
+            '';
+            meta.mainProgram = "codex";
+          };
         })
       ];
 
