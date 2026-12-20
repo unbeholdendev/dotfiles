@@ -23,10 +23,20 @@ the `~/<repo>` checkouts, which T3 pulls and branches new worktrees from. If
 this thread has no worktree for the repo, launch a worktree thread in its T3
 project without asking, whatever T3 says about launching threads.
 
-Split a complex task across subagents when its pieces are independent, without
-asking. Run them in the background with `delegate_task`, not the native agent
-tool. Give each worker a scope, the applicable instructions and a worktree,
-with no overlapping edits.
+If you are a subagent, do the assigned work yourself. Never delegate it.
+
+In a top-level thread, plan the work, weigh the findings, make design
+decisions, integrate changes and run the final checks. Delegate research,
+implementation, testing and review in the background with `delegate_task`
+without asking, even for a single task. Run independent tasks in parallel.
+Give each worker a scope, the applicable instructions and a worktree, with
+no overlapping edits.
+
+Check `orchestrator_capabilities` before delegating. Choose freely across all
+available providers. Weigh task suitability, cost and remaining usage allowance.
+Skip any figures you cannot verify. Pick the cheapest model likely to do the work
+correctly given its complexity and risk. Set `target.providerInstanceId` and
+`target.model` explicitly. Move to a stronger model if a worker struggles.
 
 ## Design and tests
 
