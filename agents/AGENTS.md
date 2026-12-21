@@ -83,11 +83,25 @@ personal articles and blog posts, Slack messages, emails and first-person
 updates. Skip it by default for agent replies, writing as someone else,
 neutral documentation, UI and brand copy.
 
-Use Humanizer (skill `humanizer`) as the final pass on public-facing text:
-articles, website and UI copy, public documentation, external communications.
-Draft it yourself, matching existing writing from the same author or site.
+Use Humanizer (skill `humanizer`) as the final editing pass on public-facing
+text, including articles, website and UI copy, public documentation and
+external communications.
+Write the draft first. Match existing writing from the same author or site.
 Preserve the author's voice and facts. Add no claims, examples or opinions.
 Return the finished text, with no editing report unless asked.
+
+For articles and other long public-facing writing, the top-level agent must
+always use `delegate_task` after Humanizer to start a fresh, independent
+read-only reviewer, even if a subagent wrote the draft. Subagents pass drafts
+back uncommitted. Skip this review for short messages and routine copy.
+
+Give the reviewer the original source or brief, the finished draft and access
+to `voice` when applicable. Omit the writer's reasoning. Ask them to flag forced
+conversational phrasing, repeated sentence or paragraph patterns (including
+repeated openings), departures from the author's voice, invented experiences
+or opinions, changed facts and edits that made the original worse. Ask for
+specific findings or “no issues”. Weigh the findings and fix valid issues
+before returning or committing the draft.
 
 Do not write comments in code. A line earns one only when it looks wrong,
 arbitrary or redundant, and then the comment gives only that reason.
