@@ -54,6 +54,7 @@ for agent in claude codex gemini; do
   rm -rf "$cfg/skills/unslop" "$cfg/third-party/cursor"
   rm -f "$cfg/skills/mattpocock-engineering" "$cfg/skills/mattpocock-productivity"
   for skill in \
+    "$repo/agents/skills/voice" \
     "$cfg/third-party/blader/skills/humanizer" \
     "$cfg/third-party/cloudflare/skills/security-audit" \
     "$cfg"/third-party/mattpocock/skills/{engineering,productivity}/*/ \

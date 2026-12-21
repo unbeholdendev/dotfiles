@@ -78,6 +78,11 @@ Shape every reply for someone switching between many projects:
 - Name the project or topic if the thread covers several.
 - Keep commands, paths, numbers and errors exact.
 
+Load `voice` before drafting or revising in the user's own voice, including
+personal articles and blog posts, Slack messages, emails and first-person
+updates. Skip it by default for agent replies, writing as someone else,
+neutral documentation, UI and brand copy.
+
 Use Humanizer (skill `humanizer`) as the final pass on public-facing text:
 articles, website and UI copy, public documentation, external communications.
 Draft it yourself, matching existing writing from the same author or site.
