@@ -7,7 +7,7 @@ let
 
   agentSetup = pkgs.writeShellApplication {
     name = "agent-setup";
-    runtimeInputs = with pkgs; [ coreutils git gnused ];
+    runtimeInputs = with pkgs; [ coreutils git ];
     text = builtins.readFile ../agents/setup.sh;
   };
 

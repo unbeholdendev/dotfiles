@@ -78,11 +78,11 @@ Shape every reply for someone switching between many projects:
 - Name the project or topic if the thread covers several.
 - Keep commands, paths, numbers and errors exact.
 
-Load unslop before writing public-facing text: articles, website and UI copy,
-public documentation, external communications. Draft it yourself, matching
-existing writing from the same author or site, and apply the skill as the
-final pass. Add no claims, examples or opinions. Return the finished text,
-with no editing report unless asked.
+Use Humanizer (skill `humanizer`) as the final pass on public-facing text:
+articles, website and UI copy, public documentation, external communications.
+Draft it yourself, matching existing writing from the same author or site.
+Preserve the author's voice and facts. Add no claims, examples or opinions.
+Return the finished text, with no editing report unless asked.
 
 Do not write comments in code. A line earns one only when it looks wrong,
 arbitrary or redundant, and then the comment gives only that reason.

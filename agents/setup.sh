@@ -4,7 +4,7 @@ set -euo pipefail
 repo=$1
 
 sources=(
-  cursor/plugins:43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
+  blader/humanizer:772ddef05eaca885ea74a24eb3ff56c96a200a3b
   cloudflare/security-audit-skill:c1c8a8c1471069fb0e188eeaff69b8e8db6564a8
   coreyhaines31/marketingskills:2bf95edb4ebd37198ab7fd18b99ba95c2145ec64
   mattpocock/skills:fe3b143d813e0d9f0b22531e4e4c5f239745d643
@@ -51,12 +51,10 @@ for agent in claude codex gemini; do
     fi
   done
   [[ ! -L $cfg/skills/no-ai-slop ]] || rm "$cfg/skills/no-ai-slop"
-  mkdir -p "$cfg/skills/unslop"
-  sed '/^disable-model-invocation: true$/d' \
-    "$cfg/third-party/cursor/pstack/skills/unslop/SKILL.md" > "$cfg/skills/unslop/SKILL.md"
-
+  rm -rf "$cfg/skills/unslop" "$cfg/third-party/cursor"
   rm -f "$cfg/skills/mattpocock-engineering" "$cfg/skills/mattpocock-productivity"
   for skill in \
+    "$cfg/third-party/blader/skills/humanizer" \
     "$cfg/third-party/cloudflare/skills/security-audit" \
     "$cfg"/third-party/mattpocock/skills/{engineering,productivity}/*/ \
     "$cfg"/third-party/coreyhaines31/skills/*/ \
