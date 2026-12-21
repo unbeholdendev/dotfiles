@@ -9,6 +9,7 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    hermes-agent.url = "github:NousResearch/hermes-agent";
     # t3code 0.1.15 from NixOS/nixpkgs#589125; drop once it reaches nixos-unstable.
     t3code-pkg = {
       url = "github:iamanaws/nixpkgs/d5dbc9d8807103bc1d83c841aeb565c49675d7d6";
@@ -16,7 +17,7 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, disko, t3code-pkg, ... }:
+  outputs = { nixpkgs, home-manager, disko, hermes-agent, t3code-pkg, ... }:
     let
       system = "x86_64-linux";
 
@@ -57,7 +58,10 @@
 
       # Named rather than allowUnfree, so a second one cannot arrive unseen.
       agentPkgs = import nixpkgs {
-        inherit system overlays;
+        inherit system;
+        overlays = overlays ++ [
+          (final: prev: { hermes-agent = hermes-agent.packages.${system}.messaging; })
+        ];
         config.allowUnfreePredicate =
           p: builtins.elem (nixpkgs.lib.getName p) [ "antigravity-cli" "claude-code" ];
       };

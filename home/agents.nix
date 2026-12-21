@@ -6,6 +6,7 @@
     codex
     gh
     gitea-cli
+    hermes-agent
     jq
     t3code
   ];
