@@ -66,6 +66,11 @@
           p: builtins.elem (nixpkgs.lib.getName p) [ "antigravity-cli" "claude-code" ];
       };
 
+      laptopNixpkgs = {
+        inherit overlays;
+        config.allowUnfreePackages = [ "slack" ];
+      };
+
       laptopDotfiles = "/home/pycan/Documents/dotfiles";
       # Root's, readable by agent: root must never build from a clone agent can write.
       orenDotfiles = "/srv/dotfiles";
@@ -88,7 +93,7 @@
 
       homeConfigurations = {
         "pycan@t460s" = home-manager.lib.homeManagerConfiguration {
-          pkgs = import nixpkgs { inherit system overlays; };
+          pkgs = import nixpkgs (laptopNixpkgs // { inherit system; });
           extraSpecialArgs = {
             dotfiles = laptopDotfiles;
             target = "pycan@t460s";
@@ -104,7 +109,7 @@
           modules = [
             disko.nixosModules.disko
             home-manager.nixosModules.home-manager
-            { nixpkgs.overlays = overlays; }
+            { nixpkgs = laptopNixpkgs; }
             ./nixos/${name}.nix
             (homeOn {
               user = "pycan";

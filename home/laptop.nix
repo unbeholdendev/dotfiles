@@ -32,6 +32,7 @@
     opentofu
     playerctl
     signal-desktop
+    slack
     sops
     sparrow
     (t3code.override { enableCodex = false; })
