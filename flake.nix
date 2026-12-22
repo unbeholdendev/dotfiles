@@ -60,7 +60,12 @@
       agentPkgs = import nixpkgs {
         inherit system;
         overlays = overlays ++ [
-          (final: prev: { hermes-agent = hermes-agent.packages.${system}.messaging; })
+          (final: prev: {
+            hermes-agent = hermes-agent.packages.${system}.messaging.override {
+              extraDependencyGroups = [ "anthropic" ];
+              version = (fromTOML (builtins.readFile "${hermes-agent}/pyproject.toml")).project.version;
+            };
+          })
         ];
         config.allowUnfreePredicate =
           p: builtins.elem (nixpkgs.lib.getName p) [ "antigravity-cli" "claude-code" ];
