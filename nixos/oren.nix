@@ -1,4 +1,4 @@
-{ dotfiles, modulesPath, pkgs, ... }:
+{ config, dotfiles, modulesPath, pkgs, ... }:
 {
   imports = [ "${modulesPath}/profiles/qemu-guest.nix" ];
 
@@ -146,6 +146,21 @@
   virtualisation.docker.rootless = {
     enable = true;
     setSocketVariable = true;
+    daemon.settings.builder.gc.defaultMaxUsedSpace = "10GB";
+  };
+
+  # Not rootless.autoPrune: it runs `docker system prune`, which removes stopped containers.
+  systemd.user.services.docker-image-prune = {
+    description = "Prune Docker images unused by any container";
+    startAt = "weekly";
+    requires = [ "docker.service" ];
+    after = [ "docker.service" ];
+    unitConfig.ConditionUser = "agent";
+    environment.DOCKER_HOST = "unix://%t/docker.sock";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${config.virtualisation.docker.rootless.package}/bin/docker image prune --all --force --filter until=168h";
+    };
   };
 
   networking.firewall.allowedTCPPorts = [ 3773 ];
