@@ -12,6 +12,8 @@ or asking:
 - Proxmox VMs: `~/infra/opentofu/<host>/README.md`
 - NixOS hosts: `~/infra/nixos/`, `~/dotfiles/nixos/`
 - This machine, its agents and T3: `~/dotfiles/AGENTS.md`
+- Any npm package, Playwright included, to read or run:
+  `~/.bun/install/cache/<name>@<version>@@@1/`
 - Any other name: `grep -ril <name> ~/infra ~/dotfiles`
 
 Docker workloads are in no repo; ask.
