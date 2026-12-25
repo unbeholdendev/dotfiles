@@ -62,6 +62,11 @@ pushing, run the full relevant suite and any typecheck and build. Check your
 own UI changes in T3's browser against the workspace's dev server, where it is
 enabled.
 
+Where the `heavy` command exists, prefix full suites, typechecks, builds, e2e
+runs and nix builds with it, as in `heavy bun run check`, but never a dev server
+or watcher. It runs one at a time across all agents. Queue time counts towards
+the Bash tool's timeout, in the background too, so set a long one.
+
 ## Writing
 
 Write plain, in a reply, a commit message or a document: say the thing and

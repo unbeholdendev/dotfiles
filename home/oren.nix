@@ -55,6 +55,23 @@ in
         echo "$url"
       '';
     })
+    (writeShellApplication {
+      name = "heavy";
+      text = ''
+        if [[ -z ''${HEAVY:-} ]]; then
+          exec {lock}>"/run/user/$UID/heavy.lock"
+          if ! flock -n "$lock"; then
+            echo "heavy: waiting for another command to finish" >&2
+            flock "$lock"
+          fi
+          # A helper holds the lock until this PID ends: a daemon the command leaves behind would otherwise keep it.
+          (setsid waitpid $$ </dev/null >/dev/null 2>&1 &)
+          exec {lock}>&-
+          export HEAVY=1
+        fi
+        exec "$@"
+      '';
+    })
   ];
 
   home.activation = {
