@@ -56,6 +56,10 @@ data model, state or dependency choice, compare two materially different
 approaches, then give one recommendation and one reason. Ask the user when the
 choice changes scope or public behaviour beyond the request.
 
+While iterating, run only the tests for what you changed; save the full
+relevant suite for one run before pushing. If a test fails by timing out under
+load, rerun that file, not the whole suite.
+
 For a bug, write a reproducer and see it fail before fixing the cause. If a
 small behaviour needs extensive mocking, reconsider the boundary. Before
 pushing, run the full relevant suite and any typecheck and build. Check your
