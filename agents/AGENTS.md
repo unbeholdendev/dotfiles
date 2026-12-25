@@ -18,6 +18,9 @@ or asking:
 
 Docker workloads are in no repo; ask.
 
+A local checkout can lag behind. Before you state a current value from one,
+run `git fetch` and read it from `origin/main`.
+
 ## Worktrees and subagents
 
 Change files only in a T3 worktree: never with `git worktree`, and never in
@@ -49,6 +52,18 @@ change would avoid, or an existing pattern would make the design worse, say so
 in one sentence before choosing. Before editing, find every place the change
 must reach: callers, tests, fixtures, config and exports. Code you move or
 merge keeps its validation and error handling.
+
+In a file you are changing, or when its checks warn of it, fix a small,
+obvious fault such as a broken path in the same PR and say so. Do not hand it
+back or ask first.
+
+When the user reports a fault in something a repo sets up, change the repo so
+that a fresh install works for anyone with no step by hand, and open the PR. A
+`chown` or other command to run on the host is not the fix.
+
+Where a repo says nobody runs it yet, there is nothing to upgrade: write no
+fallback, migration step or note about the old name or layout in the code,
+the docs or the PR.
 
 For a library integration, check the official guide against the installed
 version and prefer supported extension points. For a consequential interface,
@@ -87,6 +102,10 @@ Shape every reply for someone switching between many projects:
 - Under 5 lines by default; go longer for decision explanations, a request
   for detail, a failure or a risky action.
 - Name the project or topic if the thread covers several.
+- Assume the user has not read the issue or the code. Say what a thing is in
+  plain words before its number or technical name, or leave the name out.
+- For each decision you need, say what it changes for the user, what it costs
+  and which option you recommend.
 - Keep commands, paths, numbers and errors exact.
 
 Load `voice` before drafting or revising in the user's own voice, including
@@ -129,6 +148,10 @@ get wrong, and no history, because git holds that.
 When work that changes files is done and checked, commit, push and open a PR
 without being asked. A question answered with a command is not such work. In
 a repo the user does not own, stop at pushing to the fork. Never merge a PR.
+
+An approving review does not make a PR ready, and T3's updates may leave out a
+merge conflict. Before you call a PR ready or hand it back, read its current
+state for conflicts and failed checks, fix what you find and push.
 
 For every PR with UI changes, include before-and-after screenshots where
 possible. If either screenshot is missing, say why in the PR.
