@@ -36,6 +36,9 @@
 
   zramSwap.enable = true;
 
+  # Replaces the 10d rule in systemd's tmp.conf: 00-nixos.conf sorts first, so this line wins.
+  systemd.tmpfiles.rules = [ "q /tmp 1777 root root 3d" ];
+
   networking = {
     hostName = "oren";
     useDHCP = false;

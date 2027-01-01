@@ -99,6 +99,10 @@ in
     }];
   };
 
+  home.file.".gradle/gradle.properties".text = ''
+    org.gradle.daemon.idletimeout=900000
+  '';
+
   # Neovim rewrites its lock, and agent cannot write root's clone.
   xdg.configFile."nvim/nvim-pack-lock.json".enable = false;
 
