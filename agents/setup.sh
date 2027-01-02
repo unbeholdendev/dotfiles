@@ -63,4 +63,9 @@ for agent in claude codex gemini; do
     [[ -L $dest ]] || rm -rf "$dest"
     ln -sfn "$skill" "$dest"
   done
+
+  if [[ $agent == claude ]]; then
+    mkdir -p "$cfg/agents"
+    ln -sfn "$cfg"/third-party/pbakaus/.claude/agents/*.md "$cfg/agents/"
+  fi
 done

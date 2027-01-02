@@ -7,7 +7,8 @@ Proxmox VM configured here. Agents run on `oren`; there is no Wayland session.
 Program directories mirror paths under `$HOME`; modules in `home/` install
 them. `agents/` holds the shared prompt, the `forgejo-review.md` it points to,
 and `setup.sh`, which installs the prompt and skills for Claude, Codex and
-Antigravity (`gemini`); `oren`'s home-manager activation runs it.
+Antigravity (`gemini`), and Impeccable's subagents for Claude; `oren`'s
+home-manager activation runs it.
 
 ## Nix and installation
 
@@ -70,7 +71,8 @@ Antigravity (`gemini`); `oren`'s home-manager activation runs it.
   `CODEX_HOME/skills`, linked to checkouts under `CODEX_HOME/third-party`.
 - Keep pinned third-party skill checkouts under `third-party/`, outside
   `skills/`. Expose only the intended skill groups so agents do not discover other
-  providers' or unfinished skills. Antigravity's shared prompt goes in
+  providers' or unfinished skills. Do not also enable them as Claude plugins,
+  which are unpinned. Antigravity's shared prompt goes in
   `GEMINI_HOME/AGENTS.md`, not `config/`: T3 links only that path into its
   Antigravity profile.
 

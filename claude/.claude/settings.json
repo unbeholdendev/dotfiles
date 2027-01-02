@@ -19,30 +19,6 @@
       }
     ]
   },
-  "enabledPlugins": {
-    "mattpocock-skills@mattpocock": true,
-    "impeccable@impeccable": true
-  },
-  "extraKnownMarketplaces": {
-    "mattpocock": {
-      "source": {
-        "source": "github",
-        "repo": "mattpocock/skills"
-      }
-    },
-    "impeccable": {
-      "source": {
-        "source": "github",
-        "repo": "pbakaus/impeccable"
-      }
-    },
-    "visual-explainer-marketplace": {
-      "source": {
-        "source": "github",
-        "repo": "nicobailon/visual-explainer"
-      }
-    }
-  },
   "outputStyle": "Concise",
   "feedbackDrafts": "off",
   "skipDangerousModePermissionPrompt": true,
